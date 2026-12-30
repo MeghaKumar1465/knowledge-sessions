@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Grade Calculator</title>
+
+        <style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: whitesmoke;
+        margin: 0;
+        padding: 20px;
+    }
+
+    .container {
+        width: 400px;
+        margin: 50px auto;
+        padding: 25px;
+        background-color: white;
+        border-radius: 10px;
+        text-align: center;
+        box-shadow: 0 0 10px lightgray;
+    }
+
+    h1 {
+        color: #333;
+    }
+
+    label {
+        font-size: 16px;
+    }
+
+    input {
+        width: 90%;
+        padding: 10px;
+        margin: 10px 0;
+        border: 1px solid black;
+        border-radius: 5px;
+        box-sizing: border-box;
+    }
+
+    button {
+        padding: 10px 20px;
+        margin: 10px;
+        background-color: royalblue;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: blue;
+    }
+
+    #error {
+        color: red;
+    }
+
+    #result {
+        margin-top: 15px;
+        color: green;
+    }
+</style>
+
+    </head>
+   
+   
+    <body>
+
+        <div class="container">        
+            <h1>Grade Calculation</h1>
+
+            <label>Number of Students:</label>
+            <input type="number" id="students" min="1" placeholder="Enter count">
+            <br>
+            <button onclick="createInputs()">Enter marks</button>
+
+            <div id="marksInput"></div>
+            <p id="error"></p>
+            <div id="result"></div>
+
+        </div>
+<script>
+    function calculateGrade(marks){
+    if(marks >=90){
+        return "A"
+    }
+    else if(marks >=80){
+        return "B"
+    }
+    else if(marks >=70){
+        return "C"
+    }
+    else if(marks >=60){
+        return "D"
+    }
+    else if(marks >=50){
+        return "E"
+    }
+    else {
+        return "F"
+    }
+}
+
+function createInputs(){
+
+    var students = Number(document.getElementById("students").value)
+
+    document.getElementById("marksInput").innerHTML="";
+    document.getElementById("result").innerHTML="";
+    document.getElementById("error").innerHTML="";
+
+    if(!Number.isInteger(students) || students<=0){
+    document.getElementById("error").innerHTML="Enter a valid number of students";
+    return;
+    }
+
+    var output = "<h3>Enter marks</h3>";
+    for(var i=1; i<=students; i++){
+        output+="<p>Student"+i+ ":<input type='number' id='mark" + i + "'></p><br>"
+
+    }
+    output += "<button onclick='calculateResult()'>Calculate Grades</button>";
+
+    document.getElementById("marksInput").innerHTML = output;
+
+}
+
+function calculateResult(){
+
+    var  students = Number(document.getElementById("students").value)
+    var output=""
+
+    for(var i=1; i<=students; i++){
+        var input = document.getElementById("mark"+i).value;
+        var marks = Number(input)
+
+        if(input === "" || marks<0 || marks>100){
+            document.getElementById("error").innerHTML="Enter valid marks between 0 & 100";
+            document.getElementById("result").innerHTML="";
+            return;
+
+        }
+
+        var grade = calculateGrade(marks)
+        output += "<p>Student " +i+ "-Marks: " +marks+ "-grade: " +grade+ "</p>"
+    }
+
+    document.getElementById("error").innerHTML="";
+    document.getElementById("result").innerHTML=output;
+
+}
+
+</script>
+</body>
+</html>

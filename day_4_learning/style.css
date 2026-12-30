@@ -1,0 +1,29 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: whitesmoke;
+    padding: 30px;
+}
+
+h1 {
+    /* color: #243b55; */
+    color: navy;
+    text-align: center;
+}
+
+h2 {
+    color: navy;
+}
+
+.employee {
+    background: white;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+}
+
+#totalSalary {
+    font-size: 24px;
+    font-weight: bold;
+    color: green;
+}

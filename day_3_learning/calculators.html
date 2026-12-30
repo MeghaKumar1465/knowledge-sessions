@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Salary & Discount calculator</title>
+        <style>
+            body{
+                font-family: Arial, sans-serif;
+                background-color: whitesmoke;
+                margin:0;
+                padding: 30px;
+            }
+            h1{
+                text-align: center;
+                color: navy;
+
+            }
+            .container{
+                display: flex;
+                justify-content: center;
+                gap: 30px;
+                flex-wrap: wrap;
+                margin-top: 40px;
+            }
+
+            .calculator{
+                background-color: white;
+                width: 300px;
+                padding: 25px;
+                border-radius: 12px;
+            }
+            h2{
+                color: navy;
+                text-align: center;
+                margin-bottom: 25px;
+            }
+
+            input{
+                width: 100%;
+                padding: 10px;
+                margin-bottom: 15px;
+                border: 1px solid ghostwhite;
+                border-radius: 6px;
+                font-size: 14px;
+            }
+            input:focus{
+                outline: none;
+                border-color: #3976d2;
+            }
+            button{
+                width: 100%;
+                padding: 11px;
+                background-color: blue;
+                color: white;
+                border: none;
+                border-radius: 6px;
+                font-size: 15px;
+                cursor: pointer;
+            }
+            button.hover{
+                background-color: royalblue;
+            }
+            .result{
+                margin-top: 20px;
+                padding: 12px;
+                background-color: whitesmoke;
+                color: green;
+                border-radius: 6px;
+                text-align: center;
+                font-weight: bold;
+            }
+
+            @media (max-width: 700px){
+                .conatainer{
+                    flex-direction: column;
+                    align-items: center;
+                }
+                .calculator{
+                    width: 100%;
+                    max-width: 300px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+
+        <h1>Salary & Discount Calculator</h1>
+
+        <div class = "container">
+
+            <div class = "calculator">
+
+        <h2>Salary Calculator</h2>
+
+        <input type="number" id="basic" placeholder="Basic Salary">
+        <input type="number" id="allowance" placeholder="Allowance">
+        <input type="number" id="deduction" placeholder="Deduction">
+
+        <button onclick="showSalary()">Calculate Salary</button>
+
+        <div class ="result" id="salaryResult">Your Salary</div>
+        </div>
+
+        <!-- <h3 id="salaryResult"></h3> -->
+
+        <div class="calculator">
+        <h2>Discount Calculator</h2>
+
+        <input type="number" id="price" placeholder="Product price">
+        <input type="number" id="discount" placeholder="Discount %">
+
+        <button onclick="showDiscount()">Calculate Discount</button>
+
+        <div class="result" id="discountResult">Final price</div>
+        </div>
+        <!-- <h3 id="discountResult"></h3> -->
+        </div>
+        <script>
+
+            const calculateSalary = (basic, allowance, deduction) => {
+                return basic + allowance - deduction;
+            }
+
+            const calculateDiscount = (price, discount) => {
+                return price - (price*discount/100);
+            }
+
+
+            function showSalary(){
+                let basic = Number(document.getElementById("basic").value)
+                let allowance = Number(document.getElementById("allowance").value)
+                let deduction = Number(document.getElementById("deduction").value)
+
+                let result = calculateSalary(basic, allowance, deduction)
+
+                document.getElementById("salaryResult").innerText = "Total Salary: "+result; 
+            }
+
+            function showDiscount(){
+                let price = Number(document.getElementById("price").value)
+                let discount = Number(document.getElementById("discount").value)
+
+                let result = calculateDiscount(price, discount)
+
+                document.getElementById("discountResult").innerText = "Final Price: "+result;
+                
+            }
+        </script>
+
+    </body>
+</html>
